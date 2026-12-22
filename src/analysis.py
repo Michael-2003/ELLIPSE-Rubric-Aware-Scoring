@@ -615,6 +615,14 @@ def main():
         seed + 1
     )
 
+    # Each row is one paired resample, shared across all conditions.
+    # The last array position holds the average across the six criteria.
+    samples = pd.DataFrame({"iteration": np.arange(1, len(bootstrap) + 1)})
+    for i, condition in enumerate(scores):
+        samples[f"{condition}_qwk"] = bootstrap[:, i, 0, -1]
+        samples[f"{condition}_mae"] = bootstrap[:, i, 1, -1]
+    samples.to_csv(output_dir / "bootstrap_samples.csv", index=False)
+
     intervals.to_csv(
         output_dir / "confidence_intervals.csv",
         index=False
