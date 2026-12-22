@@ -1,0 +1,87 @@
+
+project:
+  name: ELLIPSE Rubric-Aware Scoring
+  seed: 42
+
+data:
+  original_path: data/train/original_dataset.csv
+  development_path: data/train/development.csv
+  test_path: data/test/held_out.csv
+  test_size: 0.20
+  id_column: text_id_kaggle
+  text_column: full_text
+
+scoring:
+  criteria:
+    - Cohesion
+    - Syntax
+    - Vocabulary
+    - Phraseology
+    - Grammar
+    - Conventions
+
+  min_score: 1.0
+  max_score: 5.0
+  score_step: 0.5
+
+rubric:
+  path: rubrics/ellipse_rubric.json
+
+  shuffled_mapping:
+    Cohesion: Syntax
+    Syntax: Vocabulary
+    Vocabulary: Phraseology
+    Phraseology: Grammar
+    Grammar: Conventions
+    Conventions: Cohesion
+
+prompts:
+  system_prompt_path: prompts/system_prompt.txt
+
+models:
+  selected: null
+
+  local:
+    provider: ollama
+    name: qwen2.5:7b-instruct-q4_K_M
+    host: http://localhost:11434
+    context_length: 8192
+
+  api:
+    provider: gemini
+    name: null
+    api_key_env: GEMINI_API_KEY
+
+generation:
+  temperature: 0.1
+  max_output_tokens: 2048
+  timeout: 180
+  max_retries: 2
+
+experiment:
+  conditions:
+    - A
+    - B
+    - C
+
+  debug_sample_size: 5
+  prompt_sample_size: 20
+  model_comparison_size: 50
+  pilot_sample_size: 30
+
+  test_sample_size: null
+  repeated_sample_size: 50
+  repeated_runs: 3
+
+evaluation:
+  primary_metric: qwk
+  secondary_metric: mae
+  bootstrap_iterations: 2000
+  confidence_level: 0.95
+  significance_level: 0.05
+
+results:
+  model_comparison: results/model_comparison
+  predictions: results/predictions
+  evaluation: results/evaluation
+  figures: results/figures

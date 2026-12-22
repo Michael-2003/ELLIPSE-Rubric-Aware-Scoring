@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Dataset
+data/
+
+# Raw model predictions
+results/predictions/
+results/model_comparison/
+
+# Generated evidence and essay-level data
+results/evaluation/held_out/manual_evidence_review.csv
+results/evaluation/held_out/worst_essays.csv
+results/evaluation/held_out/essay_errors.csv
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
